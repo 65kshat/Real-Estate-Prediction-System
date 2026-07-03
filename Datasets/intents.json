@@ -1,0 +1,600 @@
+{
+    "intents": [
+        {
+            "tag": "greeting",
+            "handler": "static",
+            "patterns": [
+                "Hi",
+                "Hello",
+                "Hey",
+                "Good morning",
+                "Good afternoon",
+                "Greetings",
+                "Hi there",
+                "Hello assistant"
+            ],
+            "responses": [
+                "Hello! How can I assist you with your real estate questions today?",
+                "Hi! Ready to explore properties?",
+                "Welcome! Ask me anything about the project or real estate.",
+                "Hello! How can I help?"
+            ]
+        },
+        {
+            "tag": "goodbye",
+            "handler": "static",
+            "patterns": [
+                "Bye",
+                "Goodbye",
+                "See you",
+                "Catch you later",
+                "Exit",
+                "Quit"
+            ],
+            "responses": [
+                "Goodbye! Happy investing.",
+                "See you again!",
+                "Take care and have a great day.",
+                "Thanks for using the application."
+            ]
+        },
+        {
+            "tag": "thanks",
+            "handler": "static",
+            "patterns": [
+                "Thanks",
+                "Thank you",
+                "Much appreciated",
+                "Awesome thanks",
+                "Great thanks",
+                "Thank you so much"
+            ],
+            "responses": [
+                "You're welcome!",
+                "Happy to help.",
+                "Glad I could assist.",
+                "Anytime!"
+            ]
+        },
+        {
+            "tag": "about_project",
+            "handler": "project_information",
+            "patterns": [
+                "Tell me about the project",
+                "Can you tell me about the project?",
+                "Please tell me about the project",
+                "I need help to tell me about the project",
+                "Could you tell me about the project for me?",
+                "Tell me how to tell me about the project",
+                "Tell me about the project",
+                "Tell me about the project please"
+            ],
+            "responses": [
+                "This project is an AI-powered real estate platform that predicts property prices using machine learning, based on features like location, area, BHK configuration, and nearby infrastructure.",
+                "It's a data-driven real estate assistant designed to help you explore properties, understand pricing trends, and get instant price predictions across multiple states and cities.",
+                "The platform combines a trained machine learning model with real estate datasets to give you price estimates, investment insights, and property comparison tools.",
+                "In short, this project brings together data science and real estate to help you make more informed property decisions, from price prediction to investment scoring."
+            ]
+        },
+        {
+            "tag": "about_model",
+            "handler": "model_information",
+            "patterns": [
+                "Explain the machine learning model",
+                "Can you explain the machine learning model?",
+                "Please explain the machine learning model",
+                "I need help to explain the machine learning model",
+                "Could you explain the machine learning model for me?",
+                "Tell me how to explain the machine learning model",
+                "Explain the machine learning model",
+                "Explain the machine learning model please"
+            ],
+            "responses": [
+                "The prediction engine uses a machine learning regression model trained on historical real estate data to estimate property prices.",
+                "It considers factors such as location, area in square feet, number of BHKs, crime index, and infrastructure score when generating a prediction.",
+                "The model was trained and validated on a curated dataset, and its performance is tracked using accuracy metrics like R-squared and mean absolute error.",
+                "Think of it as a smart price calculator that learns patterns from many past property listings to estimate what a similar property should cost today."
+            ]
+        },
+        {
+            "tag": "dataset_statistics",
+            "handler": "dataset_summary",
+            "patterns": [
+                "Show dataset statistics",
+                "Can you show dataset statistics?",
+                "Please show dataset statistics",
+                "I need help to show dataset statistics",
+                "Could you show dataset statistics for me?",
+                "Tell me how to show dataset statistics",
+                "Show dataset statistics",
+                "Show dataset statistics please"
+            ],
+            "responses": [
+                "The dataset includes property listings from multiple states and cities, covering details like price, area, BHK, property type, crime index, and infrastructure score.",
+                "It contains a mix of numerical and categorical features that the model uses to learn pricing patterns across different regions.",
+                "Summary statistics such as average price, price range, and distribution across property types are available on request.",
+                "The dataset is cleaned and preprocessed to remove outliers and missing values, which helps keep predictions reliable."
+            ]
+        },
+        {
+            "tag": "states",
+            "handler": "get_states",
+            "patterns": [
+                "List available states",
+                "Can you list available states?",
+                "Please list available states",
+                "I need help to list available states",
+                "Could you list available states for me?",
+                "Tell me how to list available states",
+                "List available states",
+                "List available states please"
+            ],
+            "responses": [
+                "I can show you the list of states currently covered in the real estate dataset.",
+                "The platform includes property data from several states, so you can narrow your search or prediction to a specific region.",
+                "You can pick a state first, then drill down into cities within it for more targeted results.",
+                "Let me pull up the full list of available states for you."
+            ]
+        },
+        {
+            "tag": "cities",
+            "handler": "get_cities",
+            "patterns": [
+                "List available cities",
+                "Can you list available cities?",
+                "Please list available cities",
+                "I need help to list available cities",
+                "Could you list available cities for me?",
+                "Tell me how to list available cities",
+                "List available cities",
+                "List available cities please"
+            ],
+            "responses": [
+                "I can show you the list of cities currently covered in the dataset.",
+                "Cities are grouped under their respective states, so you can browse by region or search for a specific one.",
+                "Selecting a city helps narrow down properties and predictions to that local market.",
+                "Let me retrieve the full list of available cities for you."
+            ]
+        },
+        {
+            "tag": "property_types",
+            "handler": "get_property_types",
+            "patterns": [
+                "Show property types",
+                "Can you show property types?",
+                "Please show property types",
+                "I need help to show property types",
+                "Could you show property types for me?",
+                "Tell me how to show property types",
+                "Show property types",
+                "Show property types please"
+            ],
+            "responses": [
+                "The dataset includes several property types, such as apartments, villas, independent houses, and plots.",
+                "You can filter your search or prediction request by property type to get more relevant results.",
+                "Each property type tends to follow different pricing patterns, which the model accounts for during prediction.",
+                "Let me fetch the exact list of property types available in the current dataset."
+            ]
+        },
+        {
+            "tag": "crime_index",
+            "handler": "crime_lookup",
+            "patterns": [
+                "Explain crime index",
+                "Can you explain crime index?",
+                "Please explain crime index",
+                "I need help to explain crime index",
+                "Could you explain crime index for me?",
+                "Tell me how to explain crime index",
+                "Explain crime index",
+                "Explain crime index please"
+            ],
+            "responses": [
+                "The crime index is a numerical score reflecting the relative safety of an area, with lower values generally indicating safer neighborhoods.",
+                "It's one of the key inputs the prediction model uses, since safer areas often command higher property prices.",
+                "This score is typically derived from local crime statistics and normalized so it can be compared fairly across cities and states.",
+                "You can ask me for the crime index of a specific city or locality to factor it into your decision."
+            ]
+        },
+        {
+            "tag": "infrastructure",
+            "handler": "infrastructure_lookup",
+            "patterns": [
+                "Explain infrastructure score",
+                "Can you explain infrastructure score?",
+                "Please explain infrastructure score",
+                "I need help to explain infrastructure score",
+                "Could you explain infrastructure score for me?",
+                "Tell me how to explain infrastructure score",
+                "Explain infrastructure score",
+                "Explain infrastructure score please"
+            ],
+            "responses": [
+                "The infrastructure score measures the quality and availability of amenities in an area, such as roads, public transport, schools, hospitals, and utilities.",
+                "A higher infrastructure score usually correlates with higher property values, since it reflects better connectivity and quality of life.",
+                "This metric is one of the inputs the machine learning model uses to refine its price predictions.",
+                "Ask me about the infrastructure score of a specific location and I'll retrieve the details for you."
+            ]
+        },
+        {
+            "tag": "investment_score",
+            "handler": "investment_score",
+            "patterns": [
+                "Explain investment score",
+                "Can you explain investment score?",
+                "Please explain investment score",
+                "I need help to explain investment score",
+                "Could you explain investment score for me?",
+                "Tell me how to explain investment score",
+                "Explain investment score",
+                "Explain investment score please"
+            ],
+            "responses": [
+                "The investment score combines factors like price trends, infrastructure, crime index, and growth potential into a single rating to help gauge how promising an area or property might be.",
+                "A higher investment score generally indicates stronger long-term value potential.",
+                "It's meant to give you a quick, data-backed snapshot instead of having to weigh every metric individually yourself.",
+                "You can request the investment score for a specific property or city to compare opportunities side by side."
+            ]
+        },
+        {
+            "tag": "average_price",
+            "handler": "average_price",
+            "patterns": [
+                "Show average property price",
+                "Can you show average property price?",
+                "Please show average property price",
+                "I need help to show average property price",
+                "Could you show average property price for me?",
+                "Tell me how to show average property price",
+                "Show average property price",
+                "Show average property price please"
+            ],
+            "responses": [
+                "I can calculate the average property price based on filters such as city, property type, or BHK configuration.",
+                "Average prices vary significantly by location, so let me know a specific state or city for a more precise figure.",
+                "This figure is computed directly from the dataset and updates as new data is added.",
+                "Checking the average price for an area is a good starting point before looking at individual property predictions."
+            ]
+        },
+        {
+            "tag": "price_prediction",
+            "handler": "prediction_help",
+            "patterns": [
+                "How does price prediction work",
+                "Can you how does price prediction work?",
+                "Please how does price prediction work",
+                "I need help to how does price prediction work",
+                "Could you how does price prediction work for me?",
+                "Tell me how to how does price prediction work",
+                "How does price prediction work",
+                "How does price prediction work please"
+            ],
+            "responses": [
+                "Price prediction works by feeding property details, like location, area, BHK, and infrastructure score, into the trained machine learning model, which then estimates a likely market price.",
+                "The model has learned pricing patterns from many historical listings, so it can generalize reasonably well to new properties with similar characteristics.",
+                "To get a prediction, provide the relevant property details and the model will return an estimated price within seconds.",
+                "Keep in mind predictions are estimates based on historical trends, so they work best as a guide rather than an exact valuation."
+            ]
+        },
+        {
+            "tag": "prediction_explanation",
+            "handler": "prediction_explanation",
+            "patterns": [
+                "Explain my prediction",
+                "Can you explain my prediction?",
+                "Please explain my prediction",
+                "I need help to explain my prediction",
+                "Could you explain my prediction for me?",
+                "Tell me how to explain my prediction",
+                "Explain my prediction",
+                "Explain my prediction please"
+            ],
+            "responses": [
+                "I can break down which factors most influenced a specific price prediction, such as location, area, or infrastructure score.",
+                "The model weighs different features differently; location and area typically have a strong impact on the predicted price.",
+                "This kind of breakdown helps you understand the reasoning behind a prediction, not just the final number.",
+                "Share the prediction you'd like explained and I'll walk you through the key contributing factors."
+            ]
+        },
+        {
+            "tag": "csv_upload",
+            "handler": "csv_help",
+            "patterns": [
+                "How do I upload a CSV",
+                "Can you how do i upload a csv?",
+                "Please how do i upload a csv",
+                "I need help to how do i upload a csv",
+                "Could you how do i upload a csv for me?",
+                "Tell me how to how do i upload a csv",
+                "How do I upload a CSV",
+                "How do I upload a CSV please"
+            ],
+            "responses": [
+                "To upload a CSV file, look for the upload button or drag-and-drop area on the dashboard, then select your file from your device.",
+                "Make sure your CSV includes the required columns, such as location, area, BHK, and property type, so the model can process it correctly.",
+                "Once uploaded, the system validates the file format and runs predictions on each row automatically.",
+                "If your CSV is missing required fields or has formatting issues, let me know the error message and I can help troubleshoot."
+            ]
+        },
+        {
+            "tag": "comparison",
+            "handler": "comparison_help",
+            "patterns": [
+                "How do I compare properties",
+                "Can you how do i compare properties?",
+                "Please how do i compare properties",
+                "I need help to how do i compare properties",
+                "Could you how do i compare properties for me?",
+                "Tell me how to how do i compare properties",
+                "How do I compare properties",
+                "How do I compare properties please"
+            ],
+            "responses": [
+                "You can compare two or more properties side by side by selecting them from your search results or predictions list.",
+                "The comparison view highlights differences in price, area, BHK, infrastructure score, and investment score, making it easier to spot the better option.",
+                "This is especially useful when deciding between similar properties in different locations.",
+                "Select the properties you'd like to compare and I'll lay out the key metrics for you."
+            ]
+        },
+        {
+            "tag": "market_insights",
+            "handler": "market_insights",
+            "patterns": [
+                "Explain market insights",
+                "Can you explain market insights?",
+                "Please explain market insights",
+                "I need help to explain market insights",
+                "Could you explain market insights for me?",
+                "Tell me how to explain market insights",
+                "Explain market insights",
+                "Explain market insights please"
+            ],
+            "responses": [
+                "Market insights give you a broader view of real estate trends, such as which cities are seeing rising prices or growing demand.",
+                "These insights come from analyzing patterns across the dataset, including price movements, infrastructure development, and investment scores.",
+                "They can help you spot emerging opportunities early, or confirm that an area is already a stable, established market.",
+                "Ask me about a specific city or state and I can share tailored market insights for that region."
+            ]
+        },
+        {
+            "tag": "accuracy",
+            "handler": "model_accuracy",
+            "patterns": [
+                "What is the model accuracy",
+                "Can you what is the model accuracy?",
+                "Please what is the model accuracy",
+                "I need help to what is the model accuracy",
+                "Could you what is the model accuracy for me?",
+                "Tell me how to what is the model accuracy",
+                "What is the model accuracy",
+                "What is the model accuracy please"
+            ],
+            "responses": [
+                "The model's accuracy is evaluated using standard regression metrics like R-squared, mean absolute error (MAE), and root mean squared error (RMSE).",
+                "No prediction model is perfect, but this one is trained and validated to minimize error and generalize well to new, unseen properties.",
+                "Accuracy can vary by region: areas with more listings in the dataset tend to yield more reliable predictions.",
+                "The model is periodically retrained and re-evaluated as new data becomes available to keep predictions as accurate as possible."
+            ]
+        },
+        {
+            "tag": "technology",
+            "handler": "technology_information",
+            "patterns": [
+                "What technologies are used",
+                "Can you what technologies are used?",
+                "Please what technologies are used",
+                "I need help to what technologies are used",
+                "Could you what technologies are used for me?",
+                "Tell me how to what technologies are used",
+                "What technologies are used",
+                "What technologies are used please"
+            ],
+            "responses": [
+                "This project is built primarily in Python, using machine learning libraries such as scikit-learn to power the prediction model.",
+                "The chatbot layer uses natural language processing to understand your questions and route them to the right feature or handler.",
+                "Data processing and analysis are handled with tools like pandas and NumPy, while the front end ties everything into an interactive dashboard.",
+                "Together, these technologies create an end-to-end experience, from asking a question to getting a data-driven answer."
+            ]
+        },
+        {
+            "tag": "developer",
+            "handler": "developer_information",
+            "patterns": [
+                "Who developed this project",
+                "Can you who developed this project?",
+                "Please who developed this project",
+                "I need help to who developed this project",
+                "Could you who developed this project for me?",
+                "Tell me how to who developed this project",
+                "Who developed this project",
+                "Who developed this project please"
+            ],
+            "responses": [
+                "This project was built as a real estate analytics and price prediction platform, combining data science with practical property insights.",
+                "It was designed to make real estate data more accessible and understandable for everyday users, not just analysts.",
+                "For specific credits or team details, the project's documentation or an 'About' section would have the most accurate and up-to-date information.",
+                "Development involved data collection, model training, and building this conversational interface to bring it all together."
+            ]
+        },
+        {
+            "tag": "future",
+            "handler": "future_features",
+            "patterns": [
+                "Future improvements",
+                "Can you future improvements?",
+                "Please future improvements",
+                "I need help to future improvements",
+                "Could you future improvements for me?",
+                "Tell me how to future improvements",
+                "Future improvements",
+                "Future improvements please"
+            ],
+            "responses": [
+                "Planned improvements include expanding the dataset to cover more states and cities, which would improve prediction accuracy nationwide.",
+                "There are also plans for more advanced filtering options, deeper market trend analysis, and more personalized investment recommendations.",
+                "Improving the underlying model, through better feature engineering or new algorithms, is an ongoing goal to boost accuracy over time.",
+                "User feedback plays a big role in shaping what gets built next, so suggestions are always welcome."
+            ]
+        },
+        {
+            "tag": "navigation",
+            "handler": "navigation_help",
+            "patterns": [
+                "How do I use this application",
+                "Can you how do i use this application?",
+                "Please how do i use this application",
+                "I need help to how do i use this application",
+                "Could you how do i use this application for me?",
+                "Tell me how to how do i use this application",
+                "How do I use this application",
+                "How do I use this application please"
+            ],
+            "responses": [
+                "You can start by browsing or searching properties using filters for location, property type, and price range.",
+                "To get a price prediction, enter the property details into the prediction form and submit; the result appears within seconds.",
+                "Use the dashboard menu to reach features like dataset statistics, market insights, or property comparisons.",
+                "If you're ever unsure where to find something, just ask me directly and I'll point you in the right direction."
+            ]
+        },
+        {
+            "tag": "investment_advice",
+            "handler": "investment_advice",
+            "patterns": [
+                "Give investment advice",
+                "Can you give investment advice?",
+                "Please give investment advice",
+                "I need help to give investment advice",
+                "Could you give investment advice for me?",
+                "Tell me how to give investment advice",
+                "Give investment advice",
+                "Give investment advice please"
+            ],
+            "responses": [
+                "I can share data-driven insights, like investment scores, price trends, and infrastructure growth, to help inform your decision, though I'm not a licensed financial advisor.",
+                "Generally, areas with improving infrastructure, a lower crime index, and rising demand tend to show stronger long-term investment potential.",
+                "It's worth comparing multiple properties and locations using the investment score and market insights features before deciding.",
+                "For major financial decisions, it's a good idea to also consult a qualified financial or real estate advisor who can factor in your personal circumstances."
+            ]
+        },
+        {
+            "tag": "bhk",
+            "handler": "bhk_information",
+            "patterns": [
+                "What is BHK",
+                "Can you what is bhk?",
+                "Please what is bhk",
+                "I need help to what is bhk",
+                "Could you what is bhk for me?",
+                "Tell me how to what is bhk",
+                "What is BHK",
+                "What is BHK please"
+            ],
+            "responses": [
+                "BHK stands for Bedroom, Hall, and Kitchen, a common way to describe the layout and size of a residential property.",
+                "For example, a '2 BHK' means the property has 2 bedrooms, plus a hall (living room) and a kitchen.",
+                "BHK count is one of the strongest predictors of price, since more bedrooms generally mean more space and higher cost.",
+                "Selecting the right BHK when searching or predicting helps narrow results to properties that match your space needs."
+            ]
+        },
+        {
+            "tag": "area",
+            "handler": "area_information",
+            "patterns": [
+                "Explain area in square feet",
+                "Can you explain area in square feet?",
+                "Please explain area in square feet",
+                "I need help to explain area in square feet",
+                "Could you explain area in square feet for me?",
+                "Tell me how to explain area in square feet",
+                "Explain area in square feet",
+                "Explain area in square feet please"
+            ],
+            "responses": [
+                "Area in square feet refers to the total built-up or carpet space of a property, and it's one of the most important factors in determining price.",
+                "Larger properties generally cost more overall, but the price per square foot can actually be lower for bigger homes.",
+                "When comparing properties, price per square foot is often more useful than total price alone.",
+                "It's worth checking whether a listed area refers to carpet area, built-up area, or super built-up area, since these can differ significantly."
+            ]
+        },
+        {
+            "tag": "price_per_sqft",
+            "handler": "price_per_sqft",
+            "patterns": [
+                "What is price per square foot",
+                "Can you what is price per square foot?",
+                "Please what is price per square foot",
+                "I need help to what is price per square foot",
+                "Could you what is price per square foot for me?",
+                "Tell me how to what is price per square foot",
+                "What is price per square foot",
+                "What is price per square foot please"
+            ],
+            "responses": [
+                "Price per square foot is calculated by dividing a property's total price by its area, giving a standardized way to compare properties of different sizes.",
+                "It's especially useful when comparing properties in the same city or neighborhood, since it removes the effect of size differences.",
+                "This metric can vary widely between cities, and even between neighborhoods in the same city, often reflecting demand and infrastructure quality.",
+                "I can calculate the price per square foot for any property if you provide the total price and area."
+            ]
+        },
+        {
+            "tag": "filter",
+            "handler": "filter_help",
+            "patterns": [
+                "How do I filter properties",
+                "Can you how do i filter properties?",
+                "Please how do i filter properties",
+                "I need help to how do i filter properties",
+                "Could you how do i filter properties for me?",
+                "Tell me how to how do i filter properties",
+                "How do I filter properties",
+                "How do I filter properties please"
+            ],
+            "responses": [
+                "You can filter properties by criteria such as state, city, property type, BHK, price range, and area to narrow down your search.",
+                "Combining multiple filters helps you quickly find properties that match your specific needs and budget.",
+                "Filters are also useful for market insights, letting you focus on trends within a particular segment.",
+                "If you're not sure which filters to use, tell me what you're looking for and I can suggest a good combination."
+            ]
+        },
+        {
+            "tag": "download",
+            "handler": "download_help",
+            "patterns": [
+                "How do I download predictions",
+                "Can you how do i download predictions?",
+                "Please how do i download predictions",
+                "I need help to how do i download predictions",
+                "Could you how do i download predictions for me?",
+                "Tell me how to how do i download predictions",
+                "How do I download predictions",
+                "How do I download predictions please"
+            ],
+            "responses": [
+                "To download your predictions, look for the download or export button, usually located near your results table.",
+                "Predictions are typically exported in CSV format, so you can open them in Excel, Google Sheets, or another spreadsheet tool.",
+                "Make sure you've run your predictions first; the download option usually becomes available once results are generated.",
+                "If the download isn't working, try refreshing the page or checking that pop-ups aren't blocked in your browser."
+            ]
+        },
+        {
+            "tag": "unknown",
+            "handler": "fallback",
+            "patterns": [
+                "I don't understand",
+                "Can you i don't understand?",
+                "Please i don't understand",
+                "I need help to i don't understand",
+                "Could you i don't understand for me?",
+                "Tell me how to i don't understand",
+                "I don't understand",
+                "I don't understand please"
+            ],
+            "responses": [
+                "I'm sorry, I didn't quite catch that. Could you rephrase your question?",
+                "I'm not sure I follow. Are you asking about property prices, dataset details, or something else?",
+                "That seems to be outside what I can currently help with. Try asking about price predictions, states, cities, or investment scores.",
+                "I want to make sure I get this right. Could you provide a bit more detail or try a different phrasing?"
+            ]
+        }
+    ]
+}
